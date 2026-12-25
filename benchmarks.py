@@ -463,7 +463,7 @@ def export_csv(data: dict[str, Any], path: str) -> None:
     fieldnames: list[str] = []
     seen: set[str] = set()
     for row in flat_rows:
-        for key in row.keys():
+        for key in row:
             if key not in seen:
                 seen.add(key)
                 fieldnames.append(key)

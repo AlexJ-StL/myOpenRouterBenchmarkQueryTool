@@ -9,6 +9,7 @@ Checks:
 - install-all.md exists.
 """
 
+import sys
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).parent
@@ -84,4 +85,4 @@ if __name__ == "__main__":
         print("\nAgent skill package validation passed.")
     else:
         print("\nAgent skill package validation failed.")
-        exit(1)
+        sys.exit(1)

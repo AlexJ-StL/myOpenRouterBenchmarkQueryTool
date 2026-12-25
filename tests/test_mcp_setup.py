@@ -3,6 +3,8 @@ from __future__ import annotations
 import urllib.request
 from pathlib import Path
 
+import pytest
+
 
 class TestMcpSetup:
     def test_url_reachable_or_auth_401(self):
@@ -13,9 +15,11 @@ class TestMcpSetup:
                 assert resp.status in (200, 204, 401)
         except urllib.error.HTTPError as e:
             assert e.code in (401, 403)  # 401 expected; 403 also acceptable (forbidden)
-        except Exception:
-            # Network unavailable in some test environments; skip rather than fail
-            pass
+        except OSError as e:
+            # Network unavailable in some test environments; skip rather than fail.
+            # URLError and TimeoutError are OSError subclasses, so this covers
+            # DNS, connection, and timeout failures without swallowing bugs.
+            pytest.skip(f"Network unavailable: {e}")
 
     def test_config_files_reference_url(self):
         mcp_dir = Path(__file__).parent.parent / "tools" / "MCP"

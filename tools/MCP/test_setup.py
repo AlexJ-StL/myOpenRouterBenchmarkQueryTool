@@ -7,6 +7,8 @@ Checks:
 - Auth endpoint is reachable.
 """
 
+import http.client
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -26,7 +28,10 @@ def check_url():
             return True
         print(f"WARN: {URL} returned HTTP {e.code}")
         return False
-    except Exception as e:
+    except (OSError, http.client.HTTPException) as e:
+        # OSError covers URLError/TimeoutError/SSLError; HTTPException covers
+        # malformed or truncated HTTP responses. Other exceptions are bugs
+        # and should propagate rather than be reported as "unreachable".
         print(f"FAIL: {URL} unreachable: {e}")
         return False
 
@@ -50,4 +55,4 @@ if __name__ == "__main__":
         print("\nAll MCP setup checks passed.")
     else:
         print("\nSome MCP setup checks failed.")
-        exit(1)
+        sys.exit(1)

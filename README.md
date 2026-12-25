@@ -37,10 +37,10 @@ Either export it as an environment variable (recommended):
 
 ```bash
 # Windows (PowerShell)
-$env:OPENROUTER_API_KEY = "sk-or-v1-..."
+$env:OPENROUTER_API_KEY = "<API_KEY_PLACEHOLDER>"
 
 # macOS / Linux
-export OPENROUTER_API_KEY="sk-or-v1-..."
+export OPENROUTER_API_KEY="<API_KEY_PLACEHOLDER>"
 ```
 
 Or copy the template and edit the result:

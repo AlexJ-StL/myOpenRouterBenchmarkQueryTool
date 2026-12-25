@@ -21,7 +21,7 @@ Reference: `OpenRouter Docs - MCP.md` (repo root).
 
 See the individual files in this folder:
 
-- `claude.md` — [PERSON_NAME] Code / [PERSON_NAME]
+- `claude.md` — Claude Code / Claude
 - `codex.md` — Codex CLI
 - `opencode.md` — OpenCode
 - `cursor.md` — Cursor CLI / IDE

@@ -8,7 +8,7 @@ Load `openrouter-agent` (`skills/openrouter-agent/SKILL.md`). Hermes is not expl
 
 1. CLI: `uv sync` + `.env`.
 2. MCP: configure remote server (`https://mcp.openrouter.ai/mcp`) in harness config (reference `tools/MCP/hermes.md`), trigger auth on first tool use.
-3. [PERSON_NAME]: use this harness guide and prompt templates (`prompts/`).
+3. Skill: use this harness guide and prompt templates (`prompts/`).
 4. Validate: `skills/openrouter-agent/validate_config.py`.
 
 Reference: `SKILL.md`, `tools/MCP/hermes.md`, standard remote MCP pattern.

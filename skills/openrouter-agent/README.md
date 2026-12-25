@@ -1,4 +1,4 @@
-# OpenRouter Agent [PERSON_NAME] (`openrouter-agent`)
+# OpenRouter Agent Skill (`openrouter-agent`)
 
 A meta-guide and reference package for using OpenRouter in agent harnesses and CLI environments.
 
@@ -22,6 +22,6 @@ A meta-guide and reference package for using OpenRouter in agent harnesses and C
 
 - CLI application: `benchmarks.py` (repo root)
 - MCP server: `https://mcp.openrouter.ai/mcp`
-- API docs / reference: `OpenRouter [PERSON_NAME] [PERSON_NAME]` (repo root)
+- API docs / reference: `OpenRouter Docs - MCP.md` (repo root)
 - Config template: `.env.example`
 - Harness-specific MCP configs: `tools/MCP/*.md`

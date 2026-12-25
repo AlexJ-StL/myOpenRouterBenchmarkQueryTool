@@ -13,4 +13,4 @@ Prompt example for harness:
 
 > "Recommend the best model for [coding / intelligence / agentic / summarization]. Use the live OpenRouter benchmark data (not your training memory). Consider speed, cost, and benchmark index. If comparing responses, send a test message and report the generation id and cost."
 
-Reference: docs (`[PERSON_NAME] [PERSON_NAME]`), lines 109–130; `SKILL.md`; `tools/MCP/mcp-server.md` (tool descriptions).
+Reference: docs (`OpenRouter Docs - MCP.md`), lines 109–130; `SKILL.md`; `tools/MCP/mcp-server.md` (tool descriptions).

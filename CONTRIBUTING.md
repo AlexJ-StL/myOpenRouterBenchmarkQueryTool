@@ -41,7 +41,7 @@ uv sync --dev
 - Keep changes focused. One topic per pull request.
 - Follow the existing code style (PEP 8, type hints, `from __future__ import annotations`).
 - Update `README.md` and `CHANGELOG.md` when the change is user-facing.
-- Update `REMEDIATION_PLAN.md` when the change is structural or fixes a known issue.
+- Keep documentation links and relative references in `README.md`, `tools/MCP/`, and `skills/openrouter-agent/` accurate when you move or rename files.
 
 ### 5. Run Tests and Type Checks
 

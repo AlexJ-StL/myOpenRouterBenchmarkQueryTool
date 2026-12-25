@@ -9,7 +9,7 @@ In the repo root:
 ```bash
 uv sync
 cp .env.example .env
-# Edit .env and add: OPENROUTER_API_KEY=sk-or-v1-...
+# Edit .env and add: OPENROUTER_API_KEY=<API_KEY_PLACEHOLDER>
 ```
 
 Reference: `README.md` (lines 26–53), `.env.example`.
@@ -20,7 +20,7 @@ Reference: `README.md` (lines 26–53), `.env.example`.
 2. Trigger OAuth (automatic or manual depending on client; see per-client guides).
 3. Approve consent page. Key: `OpenRouter MCP: <app>` — 7-day expiry, $10 cap, revocable at https://openrouter.ai/settings/keys.
 
-Reference: `tools/MCP/README.md`, `tools/MCP/mcp-server.md`, docs (`[PERSON_NAME] [PERSON_NAME] [PERSON_NAME] [PERSON_NAME]`), lines 83–148.
+Reference: `tools/MCP/README.md`, `tools/MCP/mcp-server.md`, docs (`OpenRouter Docs - MCP.md`), lines 83–148.
 
 ## Step 3: Agent Skill (`load` + `validate`)
 

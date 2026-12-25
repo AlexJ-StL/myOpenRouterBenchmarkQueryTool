@@ -3,7 +3,7 @@
 ## Add server
 
 ```bash
-claude add --transport http openrouter https://mcp.openrouter.ai/mcp
+claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
 claude mcp login openrouter
 ```
 

@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
 import httpx
+import pytest
+from rich.table import Table
 
 import benchmarks
 from benchmarks import (
@@ -18,6 +19,8 @@ from benchmarks import (
     BenchmarkNetworkError,
     BenchmarkRateLimitError,
     BenchmarkServerError,
+    _flatten_row,
+    _namespace_to_args,
     build_params,
     cache_key,
     creator_of,
@@ -41,11 +44,7 @@ from benchmarks import (
     render_results,
     sort_by_score_desc,
     write_cache,
-    _flatten_row,
-    _namespace_to_args,
 )
-from rich.table import Table
-
 
 # ---------------------------------------------------------------------------
 # cache_key

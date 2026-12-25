@@ -8,17 +8,12 @@ import os
 import random
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import httpx
-from dotenv import load_dotenv
-from rich.console import Console
-from rich.panel import Panel
-from rich.table import Table
-from rich.text import Text
-
 from benchmark_catalog import (
     BENCHMARK_TYPES,
     DESIGN_ARENAS,
@@ -26,6 +21,11 @@ from benchmark_catalog import (
     SOURCES,
     TASK_TYPES,
 )
+from dotenv import load_dotenv
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
 
 load_dotenv()
 
@@ -85,8 +85,7 @@ def get_api_key() -> str:
     key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if not key or key == "your-openrouter-api-key-here":
         raise BenchmarkAuthError(
-            "Missing OPENROUTER_API_KEY. Set it in your environment "
-            "or copy .env.example to .env and fill in your key.",
+            "Missing OPENROUTER_API_KEY. Set it in your environment or copy .env.example to .env and fill in your key.",
         )
     return key
 
@@ -153,12 +152,14 @@ def fetch_benchmarks(
     headers = {"Authorization": f"Bearer {api_key}"}
     max_retries = 2
     base_delay_s = 5.0
-    with httpx.Client(timeout=httpx.Timeout(
-        connect=10.0,
-        read=60.0,
-        write=10.0,
-        pool=10.0,
-    )) as client:
+    with httpx.Client(
+        timeout=httpx.Timeout(
+            connect=10.0,
+            read=60.0,
+            write=10.0,
+            pool=10.0,
+        )
+    ) as client:
         sleep_fn = _sleep or time.sleep
         random_fn = _random or random.uniform
         last_error: BenchmarkError | None = None
@@ -170,7 +171,7 @@ def fetch_benchmarks(
                 break
             if response.status_code == 429:
                 if attempt < max_retries:
-                    delay = base_delay_s * (2 ** attempt) + random_fn(0, 1)
+                    delay = base_delay_s * (2**attempt) + random_fn(0, 1)
                     get_console().print(f"[yellow]Rate limited. Retrying in {delay:.1f}s...[/yellow]")
                     sleep_fn(delay)
                     continue
@@ -216,6 +217,7 @@ def parse_price(per_token_str: str | None) -> float | None:
         return float(per_token_str) * 1_000_000.0
     except (TypeError, ValueError):
         return None
+
 
 # The API returns pricing as cost per token; this converts to cost per 1 000 000 tokens
 # so the rendered table columns ("$/1M in" / "$/1M out") match the convention used by
@@ -264,17 +266,21 @@ def _first_float(entry: dict[str, Any], keys: tuple[str, ...]) -> float:
 
 def sort_by_score_desc(items: list[dict[str, Any]], source: str) -> list[dict[str, Any]]:
     if source == "openrouter":
+
         def _pick(entry: dict[str, Any]) -> float:
             if entry.get("benchmark_type", "").startswith("search_"):
                 return _first_float(entry, ("primary_score", "accuracy"))
             return _first_float(entry, ("accuracy", "primary_score"))
     elif source == "artificial-analysis":
+
         def _pick(entry: dict[str, Any]) -> float:
             return _first_float(entry, _AA_SCORE_KEYS)
     elif source == "design-arena":
+
         def _pick(entry: dict[str, Any]) -> float:
             return _first_float(entry, _DA_SCORE_KEYS)
     else:
+
         def _pick(entry: dict[str, Any]) -> float:  # type: ignore[misc]
             return 0.0
 
